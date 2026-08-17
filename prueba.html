@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protección de Fauna | Bosque La Prosperina ESPOL</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --accent: #2d6a4f;
+            --secondary: #52b788;
+            --light: #f8f9fa;
+            --text: #212529;
+            --border: #dee2e6;
+            --glow: rgba(45, 106, 79, 0.25);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f1 0%, #e2ece3 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #081c15 100%);
+            color: white;
+            padding: 2.8rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 1.8rem; 
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        header p { 
+            margin: 0.6rem 0 0 0; 
+            color: #b7e4c7;
+            font-size: 1rem; 
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 1.1rem 0.6rem;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: #6c757d;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-btn:hover {
+            color: var(--secondary);
+            background-color: #f8f9fa;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 4px solid var(--secondary);
+            background-color: #fff;
+            box-shadow: inset 0 -2px 0 var(--secondary);
+        }
+
+        main { max-width: 600px; margin: 1.8rem auto; padding: 0 1rem; }
+        
+        .panel { 
+            display: none; 
+            background: white; 
+            padding: 1.8rem; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 24px rgba(27, 67, 50, 0.08); 
+            animation: fadeIn 0.4s ease-in-out;
+            border: 1px solid rgba(45, 106, 79, 0.1);
+        }
+        .panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { 
+            color: var(--primary); 
+            font-size: 1.35rem; 
+            margin-top: 0; 
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 45px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        p, li { font-size: 0.95rem; line-height: 1.6; color: #383d41; }
+        
+        ul { padding-left: 1.2rem; }
+        ul li { margin-bottom: 0.5rem; }
+
+        /* Badge o tarjeta destacada para la propuesta del grupo de tránsito */
+        .transit-badge {
+            background: linear-gradient(135deg, #e8f5e9 0%, #d8f3dc 100%);
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 1.1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
+        }
+        .transit-badge h3 {
+            margin: 0 0 0.4rem 0;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .transit-badge p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 1.2rem;
+            box-sizing: border-box;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+            opacity: 0.95; 
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%); color: white; }
+        .btn-espol { background: linear-gradient(135deg, var(--primary) 0%, #081c15 100%); color: white; border: 1px solid var(--secondary); }
+
+        .interactive-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #edf6f9 100%);
+            border: 1px solid var(--border);
+            padding: 1.1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .interactive-box:hover { 
+            background: #e2ece3; 
+            border-color: var(--secondary);
+            transform: translateX(4px);
+            box-shadow: 0 4px 10px var(--glow);
+        }
+
+        /* Tarjetas de Fauna */
+        .fauna-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+        .fauna-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--light);
+            text-align: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .fauna-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+            box-shadow: 0 6px 15px var(--glow);
+            background: white;
+        }
+        .fauna-icon {
+            width: 100%;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            transition: background 0.25s ease;
+        }
+        .fauna-card:hover .fauna-icon {
+            background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 100%);
+        }
+        .fauna-icon svg {
+            width: 34px;
+            height: 34px;
+            fill: var(--primary);
+            transition: transform 0.25s ease;
+        }
+        .fauna-card:hover .fauna-icon svg {
+            transform: scale(1.1);
+        }
+        .fauna-card h3 {
+            margin: 0.5rem 0;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .info-box {
+            margin-top: 1.2rem;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+            border-left: 5px solid var(--secondary);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .concientizacion {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #d8f3dc 100%);
+            border-radius: 10px;
+            text-align: center;
+            border: 2px dashed var(--secondary);
+            box-shadow: 0 4px 10px rgba(45, 106, 79, 0.08);
+        }
+        .concientizacion p {
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Contenedor de la tabla optimizado con ancho fijo y scroll táctil */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            -webkit-overflow-scrolling: touch;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .priority-table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            background-color: white;
+            table-layout: fixed;
+        }
+        .priority-table th, .priority-table td {
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.3rem;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .priority-table th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.3px;
+        }
+        .priority-table th:first-child, .priority-table td:first-child {
+            width: 44%;
+            text-align: left;
+            padding-left: 0.5rem;
+            white-space: normal;
+        }
+        .priority-table th:not(:first-child), .priority-table td:not(:first-child) {
+            width: 8%;
+            white-space: nowrap;
+        }
+        .priority-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .priority-table tr:hover td {
+            background-color: #edf6f9;
+        }
+
+        .guide-step {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f1f5f2 100%);
+            border: 1px solid var(--border);
+            padding: 1.1rem;
+            border-radius: 8px;
+            margin-top: 0.9rem;
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .guide-step:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .guide-step h3 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .guide-step p {
+            margin: 0;
+            font-size: 0.88rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem;
+            margin-bottom: 1.1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: all 0.25s ease;
+            background-color: #fafbfc;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px var(--glow);
+            background-color: white;
+        }
+
+        .external-notice {
+            background: linear-gradient(135deg, #e8f5e9 0%, #d8f3dc 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.88rem;
+            color: var(--primary);
+            line-height: 1.5;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        #success-alert {
+            display: none;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(21, 87, 36, 0.15);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 2.5rem; 
+            font-size: 0.82rem; 
+            color: #5c636a; 
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Protección de Fauna - Bosque La Prosperina</h1>
+        <p>Prototipo Inteligente de Mitigación Vial | ESPOL</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(0, event)">Proyecto</button>
+        <button class="tab-btn" onclick="switchTab(1, event)">Tótems</button>
+        <button class="tab-btn" onclick="switchTab(2, event)">Fauna</button>
+        <button class="tab-btn" onclick="switchTab(3, event)">Guía Vial</button>
+        <button class="tab-btn" onclick="switchTab(4, event)">Espol Alert</button>
+    </div>
+
+    <main>
+        <!-- SECCIÓN 0: PROYECTO -->
+        <section class="panel active">
+            <h2>Propuesta del Proyecto: Tótems Temáticos</h2>
+            <p><strong>Idea Central:</strong> Instalar tótems temáticos con figuras de animales representativos del Bosque Protector La Prosperina en las paradas principales del campus.</p>
+            <p><strong>Descripción:</strong> Consiste en esculturas de tamaño similar al de las especies representativas del bosque (o ligeramente más grandes para asegurar su visibilidad). Se ubicarían junto a las paradas principales sobre una base de madera o concreto.</p>
+            <ul>
+                <li><strong>Representación de Especies:</strong> Diseños basados en animales locales como la iguana, la ardilla, el búho o el sapo bocón.</li>
+                <li><strong>Elementos Informativos:</strong> Cada tótem incluye una placa con datos de la especie, un mensaje de concienciación y un código QR de acceso rápido.</li>
+                <li><strong>Integración Urbana y Natural:</strong> Diseñados para integrarse con el entorno del campus, llamando la atención de conductores y peatones sin obstaculizar el paso.</li>
+            </ul>
+
+            <!-- NUEVO BLOQUE LLAMATIVO PARA LA PROPUESTA DEL GRUPO DE TRÁNSITO -->
+            <div class="transit-badge">
+                <h3>🚗 Propuesta del Grupo de Tránsito</h3>
+                <p>Evaluación de factores críticos de siniestralidad vial en el campus ESPOL. Análisis enfocado desde la perspectiva del actor estudiantil sobre las principales causas de accidentes que afectan a la fauna local.</p>
+            </div>
+
+            <h3 style="color: var(--primary); font-size: 1.1rem; margin-top: 1.5rem; font-weight: 800;">Resultado de Prioridades Forzadas</h3>
+            <p style="font-size: 0.85rem; color: #5c636a; margin-bottom: 0.5rem;"><strong>Actor de interés:</strong> Estudiante | <strong>Situación evaluada:</strong> Causas de los accidentes de tránsito contra la fauna.</p>
+            
+            <div class="table-responsive">
+                <table class="priority-table">
+                    <thead>
+                        <tr>
+                            <th>Atributos</th>
+                            <th>Alan</th>
+                            <th>Pinargote</th>
+                            <th>Jean</th>
+                            <th>Kevin</th>
+                            <th>Misael</th>
+                            <th>Carlos</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Falta de conciencia al manejar</td>
+                            <td>5</td><td>1</td><td>2</td><td>5</td><td>5</td><td>3</td><td><strong>21</strong></td>
+                        </tr>
+                        <tr>
+                            <td>2. Falta de espacio para maniobrar</td>
+                            <td>2</td><td>2</td><td>1</td><td>3</td><td>1</td><td>5</td><td><strong>14</strong></td>
+                        </tr>
+                        <tr>
+                            <td>3. Alta velocidad al conducir</td>
+                            <td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>1</td><td><strong>21</strong></td>
+                        </tr>
+                        <tr>
+                            <td>4. Desconocimiento del entorno</td>
+                            <td>3</td><td>5</td><td>3</td><td>2</td><td>2</td><td>4</td><td><strong>19</strong></td>
+                        </tr>
+                        <tr>
+                            <td>5. Falta de señaléticas</td>
+                            <td>1</td><td>3</td><td>5</td><td>1</td><td>3</td><td>2</td><td><strong>15</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: TÓTEMS -->
+        <section class="panel">
+            <h2>Tótems Temáticos Informativos</h2>
+            <p>Toca una ubicación para consultar los detalles de la escultura, datos de la especie y su mensaje de concienciación:</p>
+            
+            <div class="interactive-box" onclick="setInfo('📍 Tótem 1 (Terminal): Escultura temática con figura de la Ardilla. Incluye placa con datos de la especie, un llamado a moderar la velocidad en zonas de alto tránsito de expresos y un código QR informativo.')">
+                <strong>📍 Tótem 1: Terminal</strong>
+            </div>
+            <div class="interactive-box" onclick="setInfo('📍 Tótem 2 (FADCOM): Escultura temática con figura de la Iguana. Contiene información sobre este reptil característico del campus y mensajes orientados a la educación vial de la comunidad.')">
+                <strong>📍 Tótem 2: FADCOM</strong>
+            </div>
+            <div class="interactive-box" onclick="setInfo('📍 Tótem 3 (FCMN): Escultura temática con figura de la Tortuga. Cuenta con el prototipo físico desarrollado para concientizar sobre el desplazamiento lento de la fauna y la prevención de atropellamientos.')">
+                <strong>📍 Tótem 3: FCMN</strong>
+            </div>
+            
+            <p id="totem-status" style="margin-top: 1.2rem; font-style: italic; color: var(--accent); font-weight: 500;">Selecciona un tótem arriba para ver su información.</p>
+        </section>
+
+        <!-- SECCIÓN 2: FAUNA -->
+        <section class="panel">
+            <h2>Biodiversidad: Bosque La Prosperina</h2>
+            <p>El campus ESPOL cohabita con un ecosistema de bosque seco tropical. Explora los grupos clave y su relación con la infraestructura vial:</p>
+            
+            <div class="fauna-grid">
+                <!-- Mamíferos -->
+                <div class="fauna-card" onclick="setFaunaInfo('🐾 MAMÍFEROS: Especies residentes como zaínos, guatusas y zorros. Vitales para la dispersión de semillas. Sus hábitos nocturnos los exponen a graves riesgos de atropellamiento en las vías del campus.')">
+                    <div class="fauna-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19,5A2,2 0 0,1 21,7A2,2 0 0,1 19,9C18.45,9 17.95,8.78 17.58,8.42L14.77,11.23C15.13,11.6 15.35,12.1 15.35,12.65A2,2 0 0,1 13.35,14.65C12.8,14.65 12.3,14.43 11.93,14.07L9.12,16.88C9.48,17.25 9.7,17.75 9.7,18.3A2,2 0 0,1 7.7,20.3A2,2 0 0,1 5.7,18.3C5.7,17.75 5.92,17.25 6.28,16.88L3.47,14.07C3.1,14.43 2.6,14.65 2.05,14.65A2,2 0 0,1 0.05,12.65A2,2 0 0,1 2.05,10.65C2.6,10.65 3.1,10.87 3.47,11.23L6.28,8.42C5.92,8.05 5.7,7.55 5.7,7A2,2 0 0,1 7.7,5A2,2 0 0,1 9.7,7C9.7,7.55 9.48,8.05 9.12,8.42L11.93,11.23C12.3,10.87 12.8,10.65 13.35,10.65C13.9,10.65 14.4,10.87 14.77,11.23L17.58,8.42C17.22,8.05 17,7.55 17,7A2,2 0 0,1 19,5Z"/></svg>
+                    </div>
+                    <h3>Mamíferos</h3>
+                </div>
+                
+                <!-- Aves -->
+                <div class="fauna-card" onclick="setFaunaInfo('🐦 AVES: Pericos, colibríes y búhos nativos. Polinizadores esenciales del bosque seco. Su vulnerabilidad principal radica en colisiones directas y deslumbramiento por luces vehiculares.')">
+                    <div class="fauna-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20,8C18.5,8 17.85,8.88 17,10C15.8,7.9 13.5,6.5 11,6.5C7.4,6.5 4.5,9.4 4.5,13C4.5,14.5 5,15.9 5.8,17C3.5,17 1.5,18.8 1,21H3C3.5,19.5 5,18.5 6.5,18.5C8.2,19.5 10.2,20 12.5,20C16.6,20 20,16.6 20,12.5C20,11.1 19.6,9.8 19,8.7C19.6,8.3 19.8,8 20,8Z"/></svg>
+                    </div>
+                    <h3>Aves</h3>
+                </div>
+                
+                <!-- Anfibios -->
+                <div class="fauna-card" onclick="setFaunaInfo('🐸 ANFIBIOS: Ranas nativas y sapos del bosque seco. Dependen críticamente de los esteros y la época invernal para su reproducción. Su desplazamiento lento en carreteras los vuelve muy vulnerables.')">
+                    <div class="fauna-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,7V11H7V13H11V17H13V13H17V11H13V7H11Z"/></svg>
+                    </div>
+                    <h3>Anfibios</h3>
+                </div>
+            </div>
+
+            <div id="fauna-detail-box" class="info-box">
+                👆 Haz clic en cada tarjeta para desplegar la información ecológica detallada y su rol en el campus ESPOL.
+            </div>
+
+            <div class="concientizacion">
+                <p>⚠️ "Cada animal que cruza la vía es parte del corazón del Bosque La Prosperina. Al conducir, tu precaución es su única oportunidad de supervivencia. ¡Cuídalos, ellos son los dueños de este ecosistema!"</p>
+            </div>
+
+            <a href="https://www.espol.edu.ec" target="_blank" class="btn btn-espol">
+                Visitar Sitio Oficial ESPOL
+            </a>
+        </section>
+
+        <!-- SECCIÓN 3: GUÍA VIAL -->
+        <section class="panel">
+            <h2>Guía de Conducción en Zona Protegida</h2>
+            <p>Recomendaciones clave para prevenir accidentes y proteger la fauna al transitar por el campus:</p>
+            
+            <div class="guide-step">
+                <h3>1. Respeta el límite de velocidad</h3>
+                <p>Mantén una velocidad máxima de 45 km/h para contar con tiempo de reacción suficiente ante la presencia inesperada de animales en la calzada.</p>
+            </div>
+            <div class="guide-step">
+                <h3>2. Atención en horarios críticos</h3>
+                <p>Extrema las precauciones durante el amanecer, el atardecer y las primeras horas de la noche, ya que la mayoría de especies de fauna aumentan su actividad.</p>
+            </div>
+            <div class="guide-step">
+                <h3>3. Evita encandilar a la fauna</h3>
+                <p>Cambia a luces bajas si avistas animales cerca de la vía. Un haz de luz intenso en la oscuridad desorienta a la fauna y dificulta su capacidad de escape.</p>
+            </div>
+            <div class="guide-step">
+                <h3>4. Distancia de seguridad</h3>
+                <p>Si visualizas fauna cruzando, detén el vehículo a una distancia prudente sin usar el claxon para evitar alterar su comportamiento natural.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ESPOL ALERT -->
+        <section class="panel">
+            <h2>Espol Alert</h2>
+            <div class="external-notice">
+                📢 Canal de reporte abierto para visitantes y personas externas que no disponen de acceso a la aplicación institucional My ESPOL. Notifica avistamientos o incidencias viales de forma directa.
+            </div>
+            <form id="reportForm" onsubmit="submitForm(event)">
+                <input type="text" class="form-control" placeholder="Tu nombre y apellido" required>
+                <input type="email" class="form-control" placeholder="Correo electrónico de contacto" required>
+                <select class="form-control">
+                    <option>Reportar incidente de tránsito / fauna</option>
+                    <option>Avistamiento en vía</option>
+                    <option>Consulta general del proyecto</option>
+                </select>
+                <textarea class="form-control" rows="3" placeholder="Detalles de la ubicación exacta y el evento..." required></textarea>
+                <button type="submit" class="btn btn-primary" style="margin-top:0;">Enviar Alerta</button>
+            </form>
+            <div id="success-alert">¡Alerta enviada correctamente al sistema del proyecto!</div>
+        </section>
+    </main>
+
+    <footer>
+        ESPOL &copy; 2026 - Bosque Protector La Prosperina
+    </footer>
+
+    <script>
+        function switchTab(index, event) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.panel')[index].classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function setInfo(text) {
+            document.getElementById('totem-status').innerText = text;
+        }
+
+        function setFaunaInfo(text) {
+            document.getElementById('fauna-detail-box').innerText = text;
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            document.getElementById('reportForm').style.display = 'none';
+            document.getElementById('success-alert').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
